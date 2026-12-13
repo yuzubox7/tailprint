@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailprint — demo</title>
+<style>
+  :root { --paper:#f2eee3; --ink:#15150f; --muted:#777664; --accent:#1e4b3f; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 24px 72px; }
+  .kicker { font-size: 12px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:0 0 12px; }
+  h1 { font-family: Georgia, "Iowan Old Style", serif; font-weight:400; font-size:clamp(32px,5vw,52px); line-height:1.05; margin:0 0 12px; }
+  p { color:var(--muted); font-size:16px; line-height:1.6; max-width:62ch; }
+  video { width:100%; height:auto; background:#000; border-radius:4px; margin:28px 0 20px; box-shadow:0 18px 40px -28px rgba(0,0,0,.5); }
+  .links { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px; font-size:15px; }
+  .links a { color:var(--accent); text-decoration:none; border-bottom:1px solid #cfc7b3; padding-bottom:2px; }
+  footer { margin-top:36px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Tailprint · Coingecko × Superteam “Long Tail” hackathon</p>
+  <h1>A statement for your Solana wallet.</h1>
+  <p>Net worth, what moved it, and how much sits in the long tail — priced with the CoinGecko API and read from Solana. Two minutes, no slides.</p>
+
+  <video controls playsinline preload="metadata" poster="screenshots/02-statement.png">
+    <source src="tailprint-demo.mp4" type="video/mp4">
+    Your browser cannot play the video — <a href="tailprint-demo.mp4">download it here</a>.
+  </video>
+
+  <div class="links">
+    <a href="https://tailprint.yuzubox.workers.dev">Live app ↗</a>
+    <a href="https://github.com/yuzubox7/tailprint">Source on GitHub ↗</a>
+    <a href="https://github.com/yuzubox7/tailprint/blob/main/README.md">README ↗</a>
+  </div>
+
+  <footer>Market data by CoinGecko · balances via public Solana RPC · not financial advice.</footer>
+</div>
+</body>
+</html>

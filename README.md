@@ -3,14 +3,17 @@
 **A weekly statement for a Solana wallet — and a read on its long tail.**
 
 Live demo: **https://tailprint.yuzubox.workers.dev**  
-Repo: `https://github.com/yuzubox7/tailprint`
+Demo video (1:49): **https://yuzubox7.github.io/tailprint/** · [direct MP4](https://yuzubox7.github.io/tailprint/tailprint-demo.mp4)  
+Repo: **https://github.com/yuzubox7/tailprint**
 
 Connect a Solana wallet (or paste an address) and Tailprint writes the week up the way a
 bank statement would: one total, what moved it, what is risky, and how much of the money sits
 in tokens most people never look at. Prices come from the CoinGecko API; balances come from a
 public Solana RPC; every figure is computed in the browser.
 
-Built for the **Coingecko × Superteam “Long Tail” hackathon**, Consumer Apps track.
+Built for the **Coingecko × Superteam “Long Tail” hackathon**, Consumer Apps track. The 1:49
+demo video is the [project page](https://yuzubox7.github.io/tailprint/) or
+[tailprint-demo.mp4](https://yuzubox7.github.io/tailprint/tailprint-demo.mp4).
 
 ![Landing](docs/screenshots/01-landing.png)
 
