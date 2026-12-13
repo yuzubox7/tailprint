@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailprint — a weekly statement for your Solana wallet</title>
+<meta name="description" content="Tailprint reads a Solana wallet and turns it into a plain-English weekly statement: what your holdings are worth, what moved them, and how much of your money sits in the long tail. Market data by CoinGecko.">
+<meta property="og:title" content="Tailprint — a weekly statement for your Solana wallet">
+<meta property="og:description" content="What your wallet is worth, what moved it, and how much sits in the long tail. Market data by CoinGecko.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v={{BUILD}}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="Tailprint home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 26c7 0 6-16 14-16s7 10 14 0" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="2" cy="26" r="2.4" fill="currentColor"/>
+        <circle cx="30" cy="10" r="2.4" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Tailprint</span>
+      <span class="brand-sub">weekly statement for a Solana wallet</span>
+    </a>
+    <div class="top-actions">
+      <span class="net-pill" id="net-pill" title="Data sources: Solana mainnet RPC + CoinGecko">mainnet</span>
+      <button class="btn btn-ghost" id="btn-demo" type="button">Demo wallet</button>
+      <button class="btn btn-ink" id="btn-connect" type="button">Connect wallet</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="landing" id="landing">
+    <div class="landing-copy">
+      <p class="eyebrow">Long Tail · CoinGecko × Superteam</p>
+      <h1>A statement for<br>your Solana wallet.</h1>
+      <p class="lede">
+        Connect a wallet or paste an address. Tailprint reads your SPL holdings on Solana,
+        prices every one of them with CoinGecko, and writes the week up in plain English:
+        what you hold, what moved it, and how much of your money is sitting in the long tail.
+      </p>
+      <form class="addr-form" id="addr-form" autocomplete="off">
+        <label class="sr-only" for="addr-input">Solana wallet address</label>
+        <input id="addr-input" name="address" type="text" spellcheck="false"
+               placeholder="Paste a Solana wallet address" aria-describedby="addr-hint">
+        <button class="btn btn-ink" type="submit">Read wallet</button>
+      </form>
+      <p class="hint" id="addr-hint">Public address only — Tailprint never asks for a signature or a private key.</p>
+      <div class="landing-links">
+        <button class="linkbtn" id="btn-demo-2" type="button">Try the demo wallet →</button>
+        <span class="dot">·</span>
+        <a class="linkbtn" href="#how">How it works</a>
+      </div>
+    </div>
+    <aside class="landing-side">
+      <div class="specimen" aria-hidden="true">
+        <div class="specimen-top">
+          <span>TAILPRINT / SPECIMEN</span><span>SAMPLE</span>
+        </div>
+        <div class="specimen-total">$8,120.44</div>
+        <div class="specimen-delta">+2.6% this week</div>
+        <svg viewBox="0 0 260 60" class="specimen-spark"><path d="M0 48 L18 44 L36 46 L54 38 L72 40 L90 31 L108 34 L126 26 L144 29 L162 20 L180 24 L198 16 L216 19 L234 11 L252 14 L260 10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div class="specimen-rows">
+          <div><span>Top 100 assets</span><b>61.2%</b></div>
+          <div><span>Long tail (rank &gt; 1,000)</span><b>12.4%</b></div>
+          <div><span>Positions with no market</span><b>2</b></div>
+        </div>
+        <div class="specimen-foot">Sample figures · market data by CoinGecko</div>
+      </div>
+      <p class="specimen-note">An illustration of the format: one number, one movement, one risk.</p>
+    </aside>
+  </section>
+
+  <section class="status-card" id="status" hidden>
+    <p class="status-text" id="status-text"></p>
+    <button class="btn btn-ghost" id="btn-retry" type="button" hidden>Try again</button>
+  </section>
+
+  <section id="report" class="report" hidden>
+
+    <article class="statement" id="statement">
+      <header class="statement-head">
+        <div>
+          <p class="statement-kicker">STATEMENT</p>
+          <h2 class="statement-title" id="st-title">Wallet</h2>
+          <p class="statement-addr">
+            <span id="st-addr" class="mono"></span>
+            <button class="iconbtn" id="btn-copy-addr" type="button" title="Copy address" aria-label="Copy address">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor"/><path d="M3.5 10.5h-1v-8h8v1" fill="none" stroke="currentColor"/></svg>
+            </button>
+          </p>
+        </div>
+        <div class="statement-period">
+          <p class="mono" id="st-period">—</p>
+          <p class="statement-src">Solana mainnet · <span id="st-updated">—</span></p>
+        </div>
+      </header>
+
+      <div class="statement-hero">
+        <div class="hero-left">
+          <p class="label">Net worth, priced in USD</p>
+          <p class="total" id="st-total">$0</p>
+          <p class="delta-line">
+            <span class="delta" id="st-delta7">—</span>
+            <span class="delta-sub">7 days</span>
+          </p>
+          <p class="delta-alt">24h <span id="st-delta24">—</span></p>
+        </div>
+        <div class="hero-right">
+          <figure class="spark-wrap">
+            <svg id="spark" class="spark" viewBox="0 0 520 140" preserveAspectRatio="none" role="img" aria-label="Portfolio value over the last 7 days"></svg>
+            <figcaption class="spark-cap"><span id="spark-start">—</span><span id="spark-end">—</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="statement-stats">
+        <div class="stat"><p class="label">Positions</p><p class="stat-v" id="st-positions">—</p></div>
+        <div class="stat"><p class="label">Long tail share</p><p class="stat-v" id="st-longtail">—</p></div>
+        <div class="stat"><p class="label">Largest position</p><p class="stat-v" id="st-topshare">—</p></div>
+        <div class="stat"><p class="label">Not priced</p><p class="stat-v" id="st-unpriced">—</p></div>
+      </div>
+    </article>
+
+    <section class="block" id="movers">
+      <div class="block-head">
+        <h3>What moved it</h3>
+        <p class="block-sub">Each bar is what that position added to or took off your wallet over 7 days, in dollars.</p>
+      </div>
+      <div class="movers" id="movers-list"></div>
+    </section>
+
+    <section class="block" id="tail">
+      <div class="block-head">
+        <h3>The long tail</h3>
+        <p class="block-sub">How the value splits by CoinGecko market-cap rank. The long tail is everything past rank 1,000 — the part most wallets never look at.</p>
+      </div>
+      <div class="tail-bar" id="tail-bar" role="img" aria-label="Value split by market-cap band"></div>
+      <div class="tail-legend" id="tail-legend"></div>
+      <div class="tail-note" id="tail-note"></div>
+    </section>
+
+    <section class="block" id="positions">
+      <div class="block-head">
+        <h3>Positions</h3>
+        <p class="block-sub">Sorted by value. Prices are CoinGecko spot prices in USD; 7-day moves are price change, not your realised result.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="pos-table">
+          <thead>
+            <tr>
+              <th scope="col">Asset</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col" class="num">Price</th>
+              <th scope="col" class="num">7d</th>
+              <th scope="col" class="num">Value</th>
+              <th scope="col" class="num">Share</th>
+            </tr>
+          </thead>
+          <tbody id="pos-body"></tbody>
+        </table>
+      </div>
+      <button class="linkbtn more" id="btn-more" type="button" hidden>Show all positions</button>
+    </section>
+
+    <section class="block" id="risks">
+      <div class="block-head">
+        <h3>Worth knowing</h3>
+        <p class="block-sub">Read off the same data — no opinions, no forecasts.</p>
+      </div>
+      <ul class="risks" id="risk-list"></ul>
+    </section>
+
+    <section class="block digest-block" id="digest">
+      <div class="block-head">
+        <h3>Your digest</h3>
+        <p class="block-sub">The whole statement in one paragraph, ready to keep or send.</p>
+      </div>
+      <blockquote class="digest" id="digest-text"></blockquote>
+      <div class="digest-actions">
+        <button class="btn btn-ink" id="btn-copy-digest" type="button">Copy digest</button>
+        <button class="btn btn-ghost" id="btn-card" type="button">Download card</button>
+        <button class="btn btn-ghost" id="btn-refresh" type="button">Refresh prices</button>
+      </div>
+      <p class="method" id="method-note"></p>
+    </section>
+
+    <section class="block how" id="how">
+      <div class="block-head"><h3>How it works</h3></div>
+      <ol class="how-list">
+        <li><b>Read the chain.</b> Your SPL token accounts and SOL balance come from a public Solana RPC endpoint. Tailprint reads balances only; it never asks for a signature and cannot move anything.</li>
+        <li><b>Price it with CoinGecko.</b> Each mint is matched to a CoinGecko coin id and priced through the CoinGecko API (<span class="mono">/coins/markets</span>, USD, with 24h/7d/30d change and a 7-day hourly sparkline). Tokens with no market are kept and shown as unpriced, because that is information too.</li>
+        <li><b>Write it up.</b> The statement, the movers, the long-tail split and the risk notes are computed in your browser from that data. Nothing is stored on a server and there is no account.</li>
+      </ol>
+    </section>
+
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-brand">Tailprint</p>
+      <p class="foot-note">Built for the Coingecko × Superteam “Long Tail” hackathon, Consumer Apps track.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Market data by CoinGecko</a>
+      <a href="https://www.coingecko.com/en/api/attribution" target="_blank" rel="noopener">Attribution</a>
+      <a id="repo-link" href="https://github.com/yuzubox7/tailprint" target="_blank" rel="noopener">Source</a>
+    </div>
+    <p class="foot-fine">Not financial advice. Figures are estimates computed from public data and may lag the market by a few minutes.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js?v={{BUILD}}" type="module"></script>
+</body>
+</html>
